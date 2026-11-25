@@ -65,6 +65,8 @@ Gemacht:
 
 - Hauptschalter und Notschalter in `control.py` eingebaut, mit gelbem Blinken im Notzustand. In `main.py` und `hardware.py` alle Teile verdrahtet.
 - `display.py` begonnen: Ziffern aus sieben Segmenten.
+- Schrauben geholt mit Ben
+- Löcher in Platte gebohrt
 
 Fehlschläge:
 
