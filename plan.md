@@ -227,15 +227,13 @@ Die Anzeige ist Zubehoer: faellt sie aus, steuert die Kreuzung weiter.
 
 ## 10. Konfiguration
 
-Eine TOML-Datei, Pfad per `-config`. Alles Physikalische und alle Regelparameter stehen dort. Im Code stehen nur Vorgaben fuer den Fall einer fehlenden Datei.
+Eine TOML-Datei, Pfad per `-config`. Pins, Pixelzuordnung, Helligkeit und alle Regelparameter stehen dort. Jeder Schluessel muss vorhanden sein, Vorgaben im Code gibt es nicht. Die SPI-Taktraten stehen fest in `hardware.py`, das Display ist fest quer eingebaut.
 
 ```toml
 
 [lamps]
 
 spi = "/dev/spidev0.0"
-
-speed_hz = 2400000
 
 brightness = 60
 
@@ -265,21 +263,13 @@ fault = 27
 
 [display]
 
-enabled = true
-
 spi = "/dev/spidev1.0"
 
-speed_hz = 24000000
-
 dc = 2
-
-rotation = "quer"
 
 
 
 [api]
-
-enabled = true
 
 socket = "/run/ampel/ampel.sock"
 
@@ -303,7 +293,7 @@ extension = 3.0
 
 ```
 
-Validierung beim Laden: keine unbekannten Abschnitte oder Schluessel, Pins ganze Zahlen von 0 bis 27, kein Pin doppelt belegt, kein Pin auf einer SPI-Leitung, `pixels` drei Lampen mit je einem Pixel oder einer Liste von Pixeln von 0 bis 7 und keinem doppelt, Anzeige und Lampen nicht am selben SPI-Geraet, `brightness` von 0 bis 255, `rotation` `quer` oder `hoch`, alle Zeiten groesser 0, `max_green` nicht kleiner als `base_green`. Fehlerhafte Konfiguration bricht den Start mit einer Meldung ab. `-validate` prueft und beendet.
+Validierung beim Laden: keine unbekannten und keine fehlenden Abschnitte oder Schluessel, Pins ganze Zahlen von 0 bis 27, kein Pin doppelt belegt, kein Pin auf einer SPI-Leitung, `pixels` drei Listen mit Pixeln von 0 bis 7 und keinem doppelt, Anzeige und Lampen nicht am selben SPI-Geraet, `brightness` von 0 bis 255, alle Zeiten groesser 0, `max_green` nicht kleiner als `base_green`. Fehlerhafte Konfiguration bricht den Start mit einer Meldung ab. `-validate` prueft und beendet.
 
 ## 11. Sicherheit und Fehlerbehandlung
 
@@ -355,7 +345,7 @@ Testumfang, je eine Datei in `ampel/tests/`:
 
 - `test_api`: der Zustand kommt vollstaendig als JSON heraus, im Notzustand mit Phase `Stoerung` und den wirklich gezeigten Signalbildern.
 
-`make test` laeuft alle 53 in wenigen Sekunden.
+`make test` laeuft alle 54 in wenigen Sekunden.
 
 ## 13. Deployment
 

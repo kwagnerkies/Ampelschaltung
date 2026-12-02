@@ -1,16 +1,12 @@
-import copy
 import tomllib
 
-DEFAULTS = {
-    "lamps": {"spi": "/dev/spidev0.0", "speed_hz": 2400000, "brightness": 60, "pixels": [0, 4, 7]},
-    "sensors": {"north": 23, "east": 24, "south": 25, "west": 3},
-    "switches": {"power": 4, "fault": 27},
-    "display": {"enabled": True, "spi": "/dev/spidev1.0", "speed_hz": 24000000, "dc": 2, "rotation": "quer"},
-    "api": {"enabled": True, "socket": "/run/ampel/ampel.sock"},
-    "timing": {
-        "yellow": 3.0, "all_red": 2.0, "red_yellow": 1.0,
-        "base_green": 5.0, "max_green": 20.0, "follow": 2.0, "extension": 3.0,
-    },
+KEYS = {
+    "lamps": ["spi", "brightness", "pixels"],
+    "sensors": ["north", "east", "south", "west"],
+    "switches": ["power", "fault"],
+    "display": ["spi", "dc"],
+    "api": ["socket"],
+    "timing": ["yellow", "all_red", "red_yellow", "base_green", "max_green", "follow", "extension"],
 }
 
 SPI_PINS = {7: "spi0 ce1", 8: "spi0 ce0", 9: "spi0 miso", 10: "spi0 mosi", 11: "spi0 sclk",
@@ -21,23 +17,26 @@ class ConfigError(Exception):
     pass
 
 
-def load(path=None):
-    config = copy.deepcopy(DEFAULTS)
-    if path is not None:
-        try:
-            with open(path, "rb") as handle:
-                loaded = tomllib.load(handle)
-        except FileNotFoundError:
-            raise ConfigError(f"{path} nicht gefunden")
-        except tomllib.TOMLDecodeError as error:
-            raise ConfigError(f"{path}: {error}")
-        for section in loaded:
-            if section not in config:
-                raise ConfigError(f"unbekannter Abschnitt {section}")
-            for key in loaded[section]:
-                if key not in config[section]:
-                    raise ConfigError(f"unbekannter Schluessel {section}.{key}")
-                config[section][key] = loaded[section][key]
+def load(path):
+    try:
+        with open(path, "rb") as handle:
+            config = tomllib.load(handle)
+    except FileNotFoundError:
+        raise ConfigError(f"{path} nicht gefunden")
+    except tomllib.TOMLDecodeError as error:
+        raise ConfigError(f"{path}: {error}")
+    for section in config:
+        if section not in KEYS:
+            raise ConfigError(f"unbekannter Abschnitt {section}")
+    for section in KEYS:
+        if section not in config:
+            raise ConfigError(f"Abschnitt {section} fehlt")
+        for key in config[section]:
+            if key not in KEYS[section]:
+                raise ConfigError(f"unbekannter Schluessel {section}.{key}")
+        for key in KEYS[section]:
+            if key not in config[section]:
+                raise ConfigError(f"{section}.{key} fehlt")
     validate(config)
     return config
 
@@ -68,44 +67,27 @@ def validate(config):
         claim(used, config["switches"][name], f"switches.{name}")
     for pin in SPI_PINS:
         claim(used, pin, SPI_PINS[pin])
-    if config["display"]["enabled"]:
-        claim(used, config["display"]["dc"], "display.dc")
+    claim(used, config["display"]["dc"], "display.dc")
 
     pixels = config["lamps"]["pixels"]
-    message = f"lamps.pixels {pixels}: drei Lampen, je ein Pixel oder eine Liste von Pixeln 0 bis 7, keiner doppelt"
+    message = f"lamps.pixels {pixels}: drei Listen mit Pixeln von 0 bis 7, keiner doppelt"
     if type(pixels) is not list or len(pixels) != 3:
         raise ConfigError(message)
     seen = []
-    for entry in pixels:
-        group = entry
-        if type(entry) is not list:
-            group = [entry]
-        if len(group) == 0:
+    for group in pixels:
+        if type(group) is not list or len(group) == 0:
             raise ConfigError(message)
         for pixel in group:
             if not is_integer(pixel) or pixel < 0 or pixel > 7 or pixel in seen:
                 raise ConfigError(message)
             seen.append(pixel)
 
-    if config["display"]["enabled"] and config["display"]["spi"] == config["lamps"]["spi"]:
+    if config["display"]["spi"] == config["lamps"]["spi"]:
         raise ConfigError("display.spi und lamps.spi duerfen nicht dasselbe Geraet sein")
 
     brightness = config["lamps"]["brightness"]
     if not is_integer(brightness) or brightness < 0 or brightness > 255:
         raise ConfigError(f"lamps.brightness {brightness!r}: ganze Zahl von 0 bis 255")
-
-    for section in ["lamps", "display"]:
-        speed = config[section]["speed_hz"]
-        if not is_integer(speed) or speed <= 0:
-            raise ConfigError(f"{section}.speed_hz {speed!r}: ganze Zahl groesser 0")
-
-    for section in ["display", "api"]:
-        if type(config[section]["enabled"]) is not bool:
-            raise ConfigError(f"{section}.enabled: true oder false")
-
-    rotation = config["display"]["rotation"]
-    if rotation not in ("quer", "hoch"):
-        raise ConfigError(f"display.rotation {rotation!r}: quer oder hoch")
 
     timing = config["timing"]
     for name in timing:

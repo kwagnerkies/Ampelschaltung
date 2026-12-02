@@ -126,9 +126,9 @@ RESET und LED gehen fest auf 3,3 V. Der Treiber setzt den Controller per Befehl 
 SPI1 muss aktiv sein. Auch `dtoverlay=spi1-1cs` hat `make install` schon eingetragen.
 
 Pruefen: der Selbsttest zeigt zuerst ein Testbild mit vier mal **88** in Gruen, Rot, Gelb und
-Weiss. Steht die Zahl auf dem Kopf, `rotation = "hoch"` im Abschnitt `[display]` stellen. Ist Rot blau, sind
-die Farbkanaele des Moduls vertauscht; dann in `ampel/driver/tft.py` bei `LANDSCAPE` und
-`PORTRAIT` das BGR-Bit loeschen, also `0x20` und `0x40` statt `0x28` und `0x48`.
+Weiss. Ist Rot blau, sind
+die Farbkanaele des Moduls vertauscht; dann in `ampel/driver/tft.py` bei `LANDSCAPE` das
+BGR-Bit loeschen, also `0x20` statt `0x28`.
 
 ## Abschluss
 

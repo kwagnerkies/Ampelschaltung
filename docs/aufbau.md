@@ -63,10 +63,9 @@ sudo -u ampel PYTHONPATH=/usr/local/lib/ampel python3 -m ampel.main \
 ```
 
 Der Selbsttest prueft zuerst die Anzeige: die vier Felder zeigen 88 in Gruen, Rot, Gelb und
-Weiss. Steht die Zahl auf dem Kopf oder ist sie verzerrt, `display.rotation` zwischen
-`"quer"` und `"hoch"` umstellen. Ist Rot blau, sind die Farbkanaele des Moduls vertauscht;
-dann in `ampel/driver/tft.py` bei `LANDSCAPE` und `PORTRAIT` das BGR-Bit loeschen, also
-`0x20` und `0x40` statt `0x28` und `0x48`.
+Weiss. Ist Rot blau, sind die Farbkanaele des Moduls vertauscht;
+dann in `ampel/driver/tft.py` bei `LANDSCAPE` das BGR-Bit loeschen, also
+`0x20` statt `0x28`.
 
 Danach laesst er jede der zwoelf Lampen einzeln leuchten und nennt dabei Stick, Pixel,
 Zufahrt und Farbe. Leuchtet ein Licht neben dem Fenster, passt `pixels` im Abschnitt `[lamps]`

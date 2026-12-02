@@ -27,9 +27,9 @@ Anlage und Notzustand. Die Lampen sind vier WS2812-Sticks an einer Datenleitung.
 | `ampel/driver/selftest.py` | 53 | Selbsttest von Anzeige, Lampen und Sensoren |
 | `ampel/display.py` | 91 | vier Zahlen im Kreuz, Ziffern aus sieben Segmenten |
 | `ampel/api.py` | 70 | Schnittstelle ueber einen Unix-Socket |
-| `ampel/config.py` | 115 | TOML laden, Pins und Werte pruefen |
-| `ampel/hardware.py` | 35 | Lampenkette und Anzeige oeffnen |
-| `ampel/main.py` | 139 | Verdrahtung, Kommandozeile |
+| `ampel/config.py` | 97 | TOML laden, Pins und Werte pruefen |
+| `ampel/hardware.py` | 33 | Lampenkette und Anzeige oeffnen |
+| `ampel/main.py` | 123 | Verdrahtung, Kommandozeile |
 | `ampelctl` | 84 | Bedienung von der Kommandozeile |
 
 ## Die neun Entscheidungen
@@ -97,7 +97,7 @@ Wer nur fuenf Minuten hat, liest `Controller.step` und `Following.target`.
 
 ## Tests
 
-Sieben Dateien in `ampel/tests/`, 53 Tests: Konfliktmatrix, Signalfolge, vollstaendige
+Sieben Dateien in `ampel/tests/`, 54 Tests: Konfliktmatrix, Signalfolge, vollstaendige
 Phasenfolge, jedes geschriebene Muster ueber zwei Minuten, die Regel mit dichtem und
 vereinzeltem Verkehr, beide Schalter samt Start im ausgeschalteten Zustand, geordnetes
 Beenden, das WS2812-Frame zurueckdekodiert, das Kreuz-Layout und die Zeichenreihenfolge der

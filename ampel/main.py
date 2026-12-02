@@ -15,7 +15,7 @@ TICK = 0.05
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="ampel")
-    parser.add_argument("-config")
+    parser.add_argument("-config", required=True)
     parser.add_argument("-validate", action="store_true")
     parser.add_argument("-selftest", action="store_true")
     args = parser.parse_args(argv)
@@ -26,26 +26,11 @@ def main(argv=None):
         print(f"Konfigurationsfehler: {error}", file=sys.stderr)
         return 1
     if args.validate:
-        summary(settings)
+        print("Konfiguration in Ordnung")
         return 0
     if args.selftest:
         return selftest(settings)
     return run(settings)
-
-
-def summary(settings):
-    print("Konfiguration in Ordnung")
-    lamps = settings["lamps"]
-    print(f"  Lampen        {lamps['spi']}, Helligkeit {lamps['brightness']}, Pixel {lamps['pixels']}")
-    for name in settings["sensors"]:
-        print(f"  Haltelinie    {name:<6} BCM {settings['sensors'][name]}")
-    print(f"  Schalter      Haupt BCM {settings['switches']['power']}, "
-          f"Not BCM {settings['switches']['fault']}")
-    timing = settings["timing"]
-    print(f"  Zwischenzeit  Gelb {timing['yellow']}s, Allrot {timing['all_red']}s, "
-          f"RotGelb {timing['red_yellow']}s")
-    print(f"  Gruenzeit     Grundzeit {timing['base_green']}s, hoechstens {timing['max_green']}s")
-    print(f"  Verlaengerung {timing['extension']}s je Fahrzeug binnen {timing['follow']}s")
 
 
 def build(settings, strip):
@@ -112,8 +97,7 @@ def run(settings):
         controller.power(time.monotonic(), lines.read(power_pin))
         controller.warn(time.monotonic(), lines.read(fault_pin))
 
-        if settings["api"]["enabled"]:
-            server = api.serve(settings["api"]["socket"], status, command)
+        server = api.serve(settings["api"]["socket"], status, command)
 
         print("Betrieb gestartet")
         while not stopping:

@@ -83,6 +83,6 @@ und startet nach einem Stromausfall selbstaendig.
 
 ## Nachweis
 
-Kriterien 1 bis 5 werden an der Kreuzung vorgefuehrt und sind zusaetzlich durch 53 Tests
+Kriterien 1 bis 5 werden an der Kreuzung vorgefuehrt und sind zusaetzlich durch 54 Tests
 abgedeckt, die den Regelkreis mit uebergebener Zeit und einer Attrappe der Lampen durchfahren.
 Kriterium 6 wird durch einen Neustart des Pi gezeigt.

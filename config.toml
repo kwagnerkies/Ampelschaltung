@@ -1,6 +1,5 @@
 [lamps]
 spi = "/dev/spidev0.0"
-speed_hz = 2400000
 brightness = 60
 pixels = [[7, 6], [4, 3], [1, 0]]
 
@@ -15,14 +14,10 @@ power = 4
 fault = 27
 
 [display]
-enabled = true
 spi = "/dev/spidev1.0"
-speed_hz = 24000000
 dc = 2
-rotation = "quer"
 
 [api]
-enabled = true
 socket = "/run/ampel/ampel.sock"
 
 [timing]
