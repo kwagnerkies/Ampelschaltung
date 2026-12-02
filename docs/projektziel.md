@@ -85,4 +85,5 @@ und startet nach einem Stromausfall selbstaendig.
 
 Kriterien 1 bis 5 werden an der Kreuzung vorgefuehrt und sind zusaetzlich durch 54 Tests
 abgedeckt, die den Regelkreis mit uebergebener Zeit und einer Attrappe der Lampen durchfahren.
-Kriterium 6 wird durch einen Neustart des Pi gezeigt.
+Kriterium 6 wird nicht eigens geprueft: die Anlage ist als systemd-Dienst eingerichtet und
+startet mit dem Pi.

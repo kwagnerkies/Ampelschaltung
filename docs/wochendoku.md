@@ -80,6 +80,7 @@ Gemacht:
 
 - Fernbedienung umgesetzt: `api.py` als Schnittstelle über einen Unix-Socket und `ampelctl` für Status und Notzustand von der Kommandozeile.
 - An `display.py` weitergearbeitet: Grünzeiten der vier Richtungen im Kreuz, Farbe nach Signalbild.
+- Konfiguration vereinfacht: SPI-Takt und Ausrichtung des Displays stehen fest im Code, die `config.toml` muss vollständig sein.
 
 Fehlschläge:
 

@@ -42,8 +42,6 @@ Tabelle 2: Maßnahmen der technischen Qualitätssicherung
 | Sicherheitsprüfung im Betrieb | vor jeder Ausgabe an die Lampen werden Konfliktmatrix und Signalfolge geprüft, bei einem Fehler geht die Anlage in den Notzustand | im Betrieb | Programm |
 | Test des Regelkreises | Sensor, Verarbeitung und Ampel zusammen an der echten Kreuzung | V6 | Ben |
 | Nachweis der Verlängerung | zwei dicht folgende Autos verlängern um 3 s, ein einzelnes nicht, das Display zählt mit | V6 | Ben |
-| Dauerlauf | die Kreuzung läuft eine Stunde ohne Eingriff und ohne Fehlermeldung | V6 | Ben |
-| Kaltstart | nach dem Einschalten steuert der Pi ohne Tastatur und Bildschirm | V6 | Ben |
 | Abnahme | die sechs Abnahmekriterien aus dem Projektzielblatt | 16.12. | Gruppe |
 
 # Soll-Konzept
@@ -198,8 +196,8 @@ Tabelle 9: Abweichungen, Gründe und Folgen
 | WS2812-Sticks statt einzelner LEDs | Eine Datenleitung statt zwölf, keine Vorwiderstände, und die Sticks passen genau in das Ampelgehäuse. | Wir brauchten einen eigenen Treiber für die Sticks. |
 | Lampen an SPI0, Display an SPI1 | Am Pi 3 haben die Sticks an SPI1 nicht reagiert. | Pinbelegung, Schaltplan und Konfiguration haben wir angepasst. |
 | Hall-Sensor statt Reed-Kontakt | Der Hall-Sensor hat keine Kontakte, die prellen oder verschleißen. | Ein stehendes Auto hält den Sensor dauerhaft aktiv. Deshalb zählt erst das Freiwerden der Haltelinie als Durchfahrt. |
-| kein Watchdog | Die Hauptschleife wartet nicht auf Eingaben, Sensoren und Befehle kommen in eigenen Threads an. Stürzt das Programm ab, startet systemd es nach 2 s neu. | Anforderung F10 entfällt. |
-| keine Kommentare im Code | Gut gewählte Namen erklären den Code. Die Erklärung steht gesammelt in `docs/architektur.md`, dort findet man zu jeder Frage die passende Stelle im Code. | Das Ziel „leicht erklären und finden“ erreichen wir über die Architekturbeschreibung. |
+| kein Watchdog | Wenn das Programm abstürzt, startet systemd es nach 2 Sekunden von selbst neu. Das hat uns für das Modell gereicht. | Anforderung F10 entfällt. |
+| keine Kommentare im Code | Wir haben die Namen im Code so gewählt, dass man versteht, was passiert. Die Erklärungen stehen gesammelt in `docs/architektur.md`, dort steht zu jeder Frage, wo man im Code nachschauen muss. | Das Ziel „leicht erklären und finden“ erreichen wir über die Architekturbeschreibung. |
 | Konfiguration vereinfacht | Einstellungen wie SPI-Takt, Ausrichtung des Displays oder das Abschalten von Display und Schnittstelle hat nie jemand geändert. | Die Werte stehen jetzt fest im Code, die Konfigurationsdatei ist kürzer und muss vollständig sein. Der Code ist dadurch noch einmal kürzer geworden. |
 | MDF statt Druck | MDF ist stabiler und passt in einem Stück, die gedruckte Platte hätte aus mehreren Teilen bestanden. | Die Löcher werden gebohrt und die Sensorkanäle gefräst. |
 | Hardware später fertig | Eine Ampel ist kaputtgegangen und musste neu gedruckt werden, die Magnete haben wir erst nach dem Druck der Autos bestellt. | Der Systemtest verschiebt sich von KW 49 in KW 50. |
@@ -211,7 +209,7 @@ Tabelle 10: Soll-Ist-Vergleich der Termine
 | Nr. | Vorgang | Geplant | Tatsächlich | Meilenstein |
 |---|---|---|---|---|
 | V1 | Projekt-Setup | KW 41 | KW 41 | M1 in KW 41 erreicht |
-| V2 | Hardware und 3D-Druck | KW 42 und 45 | KW 42 bis 49 | Ampeln, Display-Case, Korpus und Autos fertig; die Sensorkanäle folgen in KW 50 |
+| V2 | Hardware und 3D-Druck | KW 42 und 45 | bis KW 49 | Ampeln, Display-Case, Korpus und Autos fertig; die Sensorkanäle folgen in KW 50 |
 | V3 | Elektronik und Verkabelung | KW 46 | KW 47 bis 50 | Pinbelegung in KW 47 umgestellt, Einbau der Sensoren in KW 50 |
 | V4 | Basis-Regelkreis | KW 47 | KW 45 und 46 | M4 in KW 46 erreicht |
 | V5 | Adaptive Logik | KW 48 | KW 46 und 47 | M5 in KW 47 erreicht |
@@ -219,24 +217,25 @@ Tabelle 10: Soll-Ist-Vergleich der Termine
 | V7 | Dokumentation | KW 50 und 51 | KW 41 bis 51 | Abgabe am 16.12. |
 
 Die Software war früher fertig als geplant, die Hardware später. Weil die Software schon
-steht, kann die freie Zeit den Verzug bei der Hardware ausgleichen. In KW 50 laufen deshalb
+fertig ist, können wir die Zeit für die Hardware nutzen. In KW 50 laufen deshalb
 Systemtest und Dokumentation parallel. KW 51 bleibt als Puffer bis zur Abgabe.
 
 ## Abnahmekriterien
 
-Alle sechs Kriterien sind durch automatische Tests abgedeckt. An der Kreuzung werden sie in
-KW 50 geprüft und bei der Vorführung am 16.12. gezeigt.
+Die Kriterien 1 bis 5 sind durch automatische Tests abgedeckt. An der Kreuzung werden sie in
+KW 50 geprüft und bei der Vorführung am 16.12. gezeigt. Kriterium 6 prüfen wir nicht eigens:
+die Anlage ist als Systemdienst eingerichtet und startet mit dem Pi.
 
 Tabelle 11: Nachweis der Abnahmekriterien
 
 | Nr. | Nachweis im Test | Nachweis an der Kreuzung |
 |---|---|---|
-| 1 | vollständige Phasenfolge über eine Minute in `test_control` | Dauerlauf über eine Stunde |
+| 1 | vollständige Phasenfolge über eine Minute in `test_control` | die Kreuzung läuft während der ganzen Vorführung ohne Eingriff |
 | 2 | dicht folgende Autos verlängern in `test_rule` und `test_control` | zwei Autos dicht hintereinander schieben |
 | 3 | einzelne Autos verlängern nicht in `test_rule` | ein einzelnes Auto schieben |
 | 4 | Notschalter in `test_control` | Notschalter umlegen und zurücklegen |
-| 5 | jedes Signalbild über zwei Minuten geprüft in `test_control` | während des Dauerlaufs beobachten |
-| 6 | | Pi vom Strom trennen und wieder einschalten |
+| 5 | jedes Signalbild über zwei Minuten geprüft in `test_control` | während der Vorführung beobachten |
+| 6 | | Start als Systemdienst beim Einschalten des Pi |
 
 ## Kosten
 

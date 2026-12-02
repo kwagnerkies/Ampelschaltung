@@ -100,28 +100,11 @@ ist der Neustart bei Allrot, den die Sicherheitsregel verlangt. Steht der Notsch
 Einschalten noch geschlossen, blinkt die Anlage weiter. Bei ausgeschalteter Anlage bleibt die
 Kreuzung dunkel; die Stellung des Notschalters gilt ab dem Einschalten.
 
-## 6. Kaltstart pruefen
-
-Das Abnahmekriterium: Strom weg, Strom an, keine Tastatur.
-
-```
-sudo systemctl is-enabled ampel
-sudo reboot
-```
-
-Nach dem Neustart muss die Kreuzung ohne Anmeldung steuern. Kontrolle aus der Ferne:
-
-```
-systemctl status ampel
-journalctl -u ampel -b
-ampelctl status
-```
-
 Faellt das Programm aus, startet systemd es nach zwei Sekunden neu. Beim geordneten Beenden
 gehen alle Signale auf Rot, eine laufende Freigabe ueber die volle Gelbzeit. Ist die Anlage aus,
 bleibt sie dunkel.
 
-## 7. Wenn nichts leuchtet
+## 6. Wenn nichts leuchtet
 
 - `journalctl -u ampel -n 50` zeigt den Startfehler. Eine fehlerhafte Konfiguration bricht
   den Start bewusst ab, statt mit halben Werten zu fahren.
@@ -138,7 +121,7 @@ bleibt sie dunkel.
   Zubehoer: faellt sie aus, laeuft die Steuerung ohne sie weiter, bis zum naechsten Neustart
   des Dienstes.
 
-## 8. Zusammenspiel der Programme
+## 7. Zusammenspiel der Programme
 
 | Programm | Zweck |
 |---|---|

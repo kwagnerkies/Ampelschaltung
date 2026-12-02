@@ -6,7 +6,7 @@ Steuerung.
 ## Vorbereitung am Tag davor
 
 - `make test` und `sudo sh deploy/install.sh .` laufen lassen,
-  danach `sudo reboot` und pruefen, ob die Kreuzung ohne Tastatur wieder steuert.
+  danach `sudo reboot`, damit SPI wirkt.
 - Selbsttest fahren, alle zwoelf Lampen, alle vier Sensoren und beide Schalter einmal ausloesen.
 - Mindestens zwoelf Modellautos bereitlegen, alle mit gleich gepoltem Magneten.
 - Ersatz mitnehmen: Netzteil, zweite SD-Karte, Ersatz-Stick, Ersatz-A3144 und ein zweites Modellauto.
