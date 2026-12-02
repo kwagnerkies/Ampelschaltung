@@ -23,5 +23,6 @@ Bedienung im Betrieb mit `ampelctl status`, `ampelctl an|aus`, `ampelctl not an|
 - `docs/architektur.md`: Lesepfad durch den Code
 - `docs/aufbau.md`: Installation und Inbetriebnahme
 - `docs/vorfuehrung.md`: Ablauf der Vorfuehrung
+- `docs/qualitaetssicherung.md`: QS-Planung, Soll-Konzept, Soll-Ist-Vergleich
 - `docs/hardware/`: Pinbelegung, Schaltplan, Bauplan, Bestellliste
 - `plan.md`: Projektplan mit Arbeitspaketen
