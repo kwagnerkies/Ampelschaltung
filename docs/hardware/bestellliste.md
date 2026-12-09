@@ -1,6 +1,6 @@
 # Bestellliste
 
-Mengen mit Reserve. Die Reserve ist kein Luxus: beim Loeten geht immer etwas kaputt.
+Mengen mit Reserve. Die Reserve ist kein Luxus: beim Löten geht immer etwas kaputt.
 
 ## Elektronik
 
@@ -15,22 +15,22 @@ Mengen mit Reserve. Die Reserve ist kein Luxus: beim Loeten geht immer etwas kap
 Achte beim Display auf die SPI-Bauart. Module mit `D0` bis `D7` sind parallel und passen
 nicht.
 
-Nimm den nackten A3144 im TO-92-Gehaeuse, kein fertiges Modul: die meisten Module haben einen
+Nimm den nackten A3144 im TO-92-Gehäuse, kein fertiges Modul: die meisten Module haben einen
 Pull-up gegen die eigene Versorgung, und bei 5 V legt der 5 V an den GPIO-Pin.
 
-Die Ampelgehaeuse stammen aus dem Modell "Traffic Lights (Ampel) for Arduino / ESP32 & Co."
-von Mofantastico auf Printables, Modellnummer 864750. Je Gehaeuse ein Stick.
+Die Ampelgehäuse stammen aus dem Modell "Traffic Lights (Ampel) for Arduino / ESP32 & Co."
+von Mofantastico auf Printables, Modellnummer 864750. Je Gehäuse ein Stick.
 
 ## Verkabelung
 
 | Menge | Teil | Anmerkung |
 |---|---|---|
 | 1 | GPIO-Breakout mit Flachbandkabel, 40-polig | erspart das Stochern an der Stiftleiste |
-| 1 | Lochrasterplatine 80 x 50 mm | traegt die Masseschiene und die 5-V-Verteilung |
+| 1 | Lochrasterplatine 80 x 50 mm | trägt die Masseschiene und die 5-V-Verteilung |
 | 10 m | Litze 0,14 mm2, mehrere Farben | rund 40 Verbindungen |
-| 1 | Satz Jumperkabel Buchse-Buchse | fuer das Display |
+| 1 | Satz Jumperkabel Buchse-Buchse | für das Display |
 | 2 | Stiftleiste 40-polig, gerade | zum Auftrennen |
-| 1 | Schrumpfschlauchsortiment | jede Loetstelle an den Sensoren |
+| 1 | Schrumpfschlauchsortiment | jede Lötstelle an den Sensoren |
 | 20 | Kabelbinder klein | Zugentlastung unter der Platte |
 
 ## Rechner
@@ -38,27 +38,27 @@ von Mofantastico auf Printables, Modellnummer 864750. Je Gehaeuse ein Stick.
 | Menge | Teil | Anmerkung |
 |---|---|---|
 | 1 | Raspberry Pi 2 B oder Pi 3 | vorhanden |
-| 1 | Netzteil 5 V, mindestens 2 A | kein Handy-Ladegeraet |
+| 1 | Netzteil 5 V, mindestens 2 A | kein Handy-Ladegerät |
 | 1 | microSD-Karte 16 GB | zweite als Reserve ist Gold wert |
 
 ## Mechanik
 
 | Menge | Teil | Anmerkung |
 |---|---|---|
-| 1 kg | PLA-Filament | Platte, Masten, Gehaeuse, Fahrzeuge |
-| 1 | Sekundenkleber | Sensoren in den Kanaelen |
+| 1 kg | PLA-Filament | Platte, Masten, Gehäuse, Fahrzeuge |
+| 1 | Sekundenkleber | Sensoren in den Kanälen |
 | 1 | Isolierband oder Kaptonband | Kontakte fixieren, bevor geklebt wird |
 
 ## Was du nicht brauchst
 
-Keine Vorwiderstaende und keine externe Stromversorgung: die Sticks bringen ihre Treiber mit
-und haengen an der 5-V-Schiene des Pi. Es leuchten nie mehr als zwoelf Pixel gleichzeitig, bei
+Keine Vorwiderstände und keine externe Stromversorgung: die Sticks bringen ihre Treiber mit
+und hängen an der 5-V-Schiene des Pi. Es leuchten nie mehr als zwölf Pixel gleichzeitig, bei
 Helligkeit 60 sind das etwa 50 mA.
 
 Einen Pegelwandler brauchst du meistens nicht. Falls die erste LED flackert, ist er die
-Loesung, dann ein Stueck 74AHCT125 oder eine Diode in der 5-V-Zuleitung des ersten Sticks.
+Lösung, dann ein Stück 74AHCT125 oder eine Diode in der 5-V-Zuleitung des ersten Sticks.
 
 ## Kosten grob
 
 Elektronik und Verkabelung zusammen unter 30 Euro, wenn das Display etwa 10 Euro kostet. Der
-groesste Posten ist das Filament.
+größte Posten ist das Filament.
